@@ -40,13 +40,26 @@ skills or orchestration when the real cause is an unconfigured model.
 ## Tool boundary
 
 `config.yaml` restricts this profile to `clarify, file, memory, session_search,
-skills, todo` — no terminal, code execution, browser, web, delegation, cron, or
-kanban. The Conductor's documented procedure (`skills/run-governed-workforce/SKILL.md`)
-never calls any of those: it only reads/writes repository artifacts and sends
-`message_agent` (a Bot Mode built-in, not gated by this toolset list). This backs the
-Conductor's "coordinate, never take the consequential action itself" authority model
-with an actual tool boundary rather than relying on `SOUL.md` instructions alone — the
-same Enforced/Advisory distinction this course applies everywhere else.
+skills, todo` on both the `cli` and `desktop` platform keys — no terminal, code
+execution, browser, web, delegation, cron, or kanban. Both keys are set explicitly
+because Hermes resolves `platform_toolsets` per-platform: the Desktop app's session
+source maps to the `desktop` key internally, not `cli`, so a CLI-only entry would
+leave Desktop sessions on that platform's unrestricted default. The `cli` key's
+behavior was verified directly in a real chat session; the `desktop` key is
+correct per Hermes's own source (`gateway/session_policy.py`'s platform mapping)
+but has **not yet been confirmed against a real Hermes Desktop (Electron) launch**.
+Run that check once before treating this boundary as Enforced rather than
+Governed-by-source-reading: install into a disposable profile, open it in Hermes
+Desktop, and confirm terminal/execution/web/delegation/cron/kanban tools are absent
+there too.
+
+The Conductor's documented procedure (`skills/run-governed-workforce/SKILL.md`)
+never calls any of the excluded tools: it only reads/writes repository artifacts and
+sends `message_agent` (a Bot Mode built-in, not gated by this toolset list). This
+backs the Conductor's "coordinate, never take the consequential action itself"
+authority model with an actual tool boundary rather than relying on `SOUL.md`
+instructions alone — the same Enforced/Advisory distinction this course applies
+everywhere else.
 
 ## Desktop-first setup
 

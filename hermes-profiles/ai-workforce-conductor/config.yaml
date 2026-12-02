@@ -7,5 +7,15 @@
 # delegation, cron, or kanban. Mirrors the Tutor's own restriction for the same reason:
 # a role whose whole premise is "coordinate, never execute" should have that backed by
 # an actual tool boundary, not only SOUL.md prose.
+#
+# Both keys are required: Hermes resolves platform_toolsets per-platform
+# (gateway/session_policy.py SURFACES maps the Desktop app's 'gui' source to the
+# 'desktop' key, confirmed by reading that source directly), so a CLI-only entry
+# would leave Hermes Desktop sessions -- this course's actual primary path -- on
+# that platform's unrestricted default. Verified the 'cli' key holds via a real
+# chat session; the 'desktop' key is added on the same verified basis but has NOT
+# been confirmed against a real Hermes Desktop (Electron) launch -- do that before
+# treating this boundary as Enforced for Desktop use, not just Governed-by-source-reading.
 platform_toolsets:
   cli: [clarify, file, memory, session_search, skills, todo]
+  desktop: [clarify, file, memory, session_search, skills, todo]
