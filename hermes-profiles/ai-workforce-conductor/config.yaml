@@ -1,0 +1,11 @@
+# Conductor tool surface. The Conductor coordinates work and verifies artifacts; it
+# must never take the downstream consequential action itself (SOUL.md's authority
+# model, run-governed-workforce.md's "must not approve its own work" limit). Its
+# documented procedure only ever reads/writes repository files (run manifests,
+# contracts, logs) and sends message_agent (a Bot Mode built-in, not gated by
+# platform_toolsets) -- it never calls terminal, code execution, browser, web,
+# delegation, cron, or kanban. Mirrors the Tutor's own restriction for the same reason:
+# a role whose whole premise is "coordinate, never execute" should have that backed by
+# an actual tool boundary, not only SOUL.md prose.
+platform_toolsets:
+  cli: [clarify, file, memory, session_search, skills, todo]
